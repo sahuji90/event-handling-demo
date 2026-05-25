@@ -1,4 +1,5 @@
 import React, {useState} from "react";
+import CounterButton from "./CounterButton";
 
 function Counter(){
     //state to store our current counter
@@ -23,11 +24,19 @@ function Counter(){
                 Count:{count}
             </div>
             <div>
-                <button onClick={handleIncrement}>+ Increment</button>
+                {/* <button onClick={handleIncrement}>+ Increment</button>
                 <button onClick={handleDecrement}>- Decrement</button>
-                <button onClick={handleReset}>Reset</button>
+                <button onClick={handleReset}>Reset</button> */}
+                <CounterButton onButtonClick={handleIncrement} color="green">+ Increment</CounterButton>
+                <CounterButton onButtonClick={handleDecrement} color="red">- Decrement</CounterButton>
+                <CounterButton onButtonClick={handleReset} color="grey">Reset</CounterButton>
+                <CounterButton onButtonClick={()=> setCount(100)} color="purple">Set to 100</CounterButton>
+                <CounterButton onButtonClick={()=> setCount(prevCount=> prevCount*2)} color="yellow">Double</CounterButton>
+                    
             </div>
         </div>
     )
 }
 export default Counter;
+
+//passing function as props\
