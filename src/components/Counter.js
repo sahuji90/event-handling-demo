@@ -6,11 +6,11 @@ function Counter(){
 
     //event handler to increase the count
     const handleIncrement = () => {
-        setCount(count+1);
+        setCount(prevCount => prevCount + 1);
     };
     //event handler to decrease the count
     const handleDecrement = () => {
-        setCount(count-1);
+        setCount(prevCount => prevCount -1);
     };
     const handleReset = ()=> {
         setCount(0);
