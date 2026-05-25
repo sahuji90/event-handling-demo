@@ -20,6 +20,13 @@ function Counter(){
     const handleChangeBy = (amount) => {
         setCount(prevCount => prevCount+amount);
     };
+
+    //method 2: higher order function approach
+    const createChangeHandler = (amount)=> {
+        return ()=> {
+            setCount(prevCount => prevCount+amount);
+        };
+    };
     return(
         <div style={{textAlign:'center',padding:'20px'}}>
             <h2>Interactive Counter</h2>
@@ -41,7 +48,8 @@ function Counter(){
                 <CounterButton onButtonClick={handleReset} color="grey">Reset</CounterButton>
                 <CounterButton onButtonClick={()=> setCount(100)} color="purple">Set to 100</CounterButton>
                 <CounterButton onButtonClick={()=> setCount(prevCount=> prevCount*2)} color="yellow">Double</CounterButton>
-                    
+
+                <CounterButton onButtonClick={createChangeHandler(25)} color="pink">+25</CounterButton>    
             </div>
         </div>
     )
